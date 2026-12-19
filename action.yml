@@ -1,0 +1,48 @@
+name: App Link Doctor
+description: Find out why iOS Universal Links and Android App Links don't open your app
+author: Mohamed Elbana
+branding:
+  icon: link
+  color: purple
+inputs:
+  target:
+    description: Domain or link to check (optional when you set project)
+    default: ""
+  project:
+    description: iOS or Android project folder to compare with the website
+    default: ""
+  local:
+    description: Folder with the two files, to check them before you deploy
+    default: ""
+  platform:
+    description: Check only "ios" or "android"
+    default: ""
+  fingerprint:
+    description: SHA-256 signing certificate that must be in assetlinks.json
+    default: ""
+  ignore:
+    description: Checks to skip, separated by commas
+    default: ""
+  fail-on:
+    description: Fail the job on "error", "warning" or "never"
+    default: error
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_PROJECT: ${{ inputs.project }}
+        INPUT_LOCAL: ${{ inputs.local }}
+        INPUT_PLATFORM: ${{ inputs.platform }}
+        INPUT_FINGERPRINT: ${{ inputs.fingerprint }}
+        INPUT_IGNORE: ${{ inputs.ignore }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        arguments=(--format github --fail-on "$INPUT_FAIL_ON")
+        for name in project local platform fingerprint ignore; do
+          variable="INPUT_$(echo "$name" | tr '[:lower:]' '[:upper:]')"
+          if [ -n "${!variable}" ]; then arguments+=("--$name" "${!variable}"); fi
+        done
+        if [ -n "$INPUT_TARGET" ]; then arguments+=(-- "$INPUT_TARGET"); fi
+        node "$GITHUB_ACTION_PATH/bin/applink-doctor.js" "${arguments[@]}"

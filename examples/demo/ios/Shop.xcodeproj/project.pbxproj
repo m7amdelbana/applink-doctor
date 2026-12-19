@@ -1,0 +1,14 @@
+// !$*UTF8*$!
+{
+	objects = {
+		A10000000000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Shop/Shop.entitlements;
+				DEVELOPMENT_TEAM = ABCDE12345;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.shop;
+			};
+			name = Release;
+		};
+	};
+}

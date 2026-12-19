@@ -1,0 +1,17 @@
+{
+  "name": "applink-doctor",
+  "version": "0.1.0",
+  "description": "Find out why your iOS Universal Links and Android App Links don't open your app",
+  "type": "module",
+  "bin": { "applink-doctor": "bin/applink-doctor.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=18.3" },
+  "scripts": {
+    "test": "node --test",
+    "screenshot": "node docs/make-screenshot.js"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/m7amdelbana/applink-doctor.git" },
+  "keywords": ["universal-links", "app-links", "deep-links", "aasa", "assetlinks", "ios", "android", "lint"],
+  "author": "Mohamed Elbana",
+  "license": "MIT"
+}
